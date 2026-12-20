@@ -1,0 +1,37 @@
+{
+  "cop-direct": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python -I -B scripts/cop.py invoke",
+        "timeout": 10
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python -I -B scripts/cop.py invoke",
+        "timeout": 10
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "call_mcp_tool|.*cop_(mode|send|next|answer|ack|status|cancel|question).*|.*dsh[-_]baton.*|.*codex_(start_task|run_task|ask).*|run_command|invoke_subagent|send_message|manage_subagents",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I -B scripts/cop.py pre",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python -I -B scripts/cop.py stop",
+        "timeout": 10
+      }
+    ]
+  }
+}

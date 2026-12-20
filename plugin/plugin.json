@@ -1,0 +1,7 @@
+{
+  "name": "dsh-cop",
+  "displayName": "COP · 对话协作",
+  "version": "0.4.0",
+  "description": "按对话选择 AGY 独立、DSH 双人或 Codex 三方协作，保留原会话收件和恢复。",
+  "author": "Altmight"
+}
